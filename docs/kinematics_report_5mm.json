@@ -1,6 +1,6 @@
 {
-  "edition": "5mm_basswood_2x_450x300mm_ACAD2000_Bleed6mm",
-  "cad_version": "AutoCAD 2000 (DWG & DXF)",
+  "edition": "v2_Compact_43.6cm_3Motor_5mm_Basswood_ACAD2000",
+  "cad_version": "AutoCAD 2000 (DWG & DXF, AC1015)",
   "unit": "mm",
   "bleed_margin_mm": 6.0,
   "sheet_thickness_mm": 5.0,
@@ -9,17 +9,19 @@
     300.0
   ],
   "pipe_id_mm": 250.0,
-  "link_length_mm": 220.0,
-  "bracing_angle_deg": 42.99,
-  "outer_link_angle_deg": 46.66,
-  "overall_length_mm": 683.9,
+  "pipe_length_target_mm": 1000.0,
+  "link_length_mm": 180.0,
+  "bracing_angle_deg": 56.44,
+  "outer_link_angle_deg": 59.44,
+  "overall_length_mm": 436.0,
+  "climbing_travel_in_1m_pipe_mm": 564.0,
   "nodes_xy": [
     [
-      -311.93,
-      -85.0
+      -191.01,
+      -80.0
     ],
     [
-      -160.93,
+      -99.5,
       75.0
     ],
     [
@@ -27,12 +29,12 @@
       -75.0
     ],
     [
-      160.93,
+      99.5,
       75.0
     ],
     [
-      311.93,
-      -85.0
+      191.01,
+      -80.0
     ]
   ],
   "narrow_inner_outer_mm": [
@@ -43,8 +45,8 @@
     36.0,
     46.0
   ],
-  "wheel_stack_mm": 10.0,
   "boss_radial_clearance_mm": 25.87,
   "servo_radial_clearance_mm": 19.16,
-  "guide_bottom_clearance_mm": 10.0
+  "jga25_motor_radial_clearance_mm": 12.5,
+  "guide_bottom_clearance_mm": 18.0
 }
