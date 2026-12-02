@@ -1,0 +1,50 @@
+{
+  "edition": "5mm_basswood_2x_450x300mm_ACAD2000_Bleed6mm",
+  "cad_version": "AutoCAD 2000 (DWG & DXF)",
+  "unit": "mm",
+  "bleed_margin_mm": 6.0,
+  "sheet_thickness_mm": 5.0,
+  "sheet_size_mm": [
+    450.0,
+    300.0
+  ],
+  "pipe_id_mm": 250.0,
+  "link_length_mm": 220.0,
+  "bracing_angle_deg": 42.99,
+  "outer_link_angle_deg": 46.66,
+  "overall_length_mm": 683.9,
+  "nodes_xy": [
+    [
+      -311.93,
+      -85.0
+    ],
+    [
+      -160.93,
+      75.0
+    ],
+    [
+      0.0,
+      -75.0
+    ],
+    [
+      160.93,
+      75.0
+    ],
+    [
+      311.93,
+      -85.0
+    ]
+  ],
+  "narrow_inner_outer_mm": [
+    25.0,
+    35.0
+  ],
+  "wide_inner_outer_mm": [
+    36.0,
+    46.0
+  ],
+  "wheel_stack_mm": 10.0,
+  "boss_radial_clearance_mm": 25.87,
+  "servo_radial_clearance_mm": 19.16,
+  "guide_bottom_clearance_mm": 10.0
+}
