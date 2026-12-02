@@ -6,6 +6,21 @@
 
 ---
 
+## 零、1:1 真实 3D 装配建模与在线交互预览
+
+> - **在线可交互 3D 装配网页（支持 360° 旋转、Z 向爆炸拆解、管径自适应折展、J2 SEA 扭转演示）**：[`viewer/index.html`](viewer/index.html)（GitHub Pages 在线访问：[点击打开 3D 模型](https://eleanor-wsyy.github.io/AIRo-250-Pipe-Robot/viewer/)）
+> - **1:1 通用 3D 实体模型（`.glb`，可直接导入 Rhino / Blender / 手机 3D 查看器）**：[`cad/3d-model/AIRo250_5mm_Caterpillar_Assembly.glb`](cad/3d-model/AIRo250_5mm_Caterpillar_Assembly.glb)
+
+![3/4 棚拍主视图](docs/images/render_01_hero_3quarter.png)
+
+![正侧视图：Ø250 mm 管内 M 形贴壁](docs/images/render_02_side_elevation.png)
+
+![J2 主动 SEA 局部微爆特写](docs/images/render_03_j2_sea_closeup.png)
+
+![Z 向全机爆炸拆解图](docs/images/render_04_exploded_assembly.png)
+
+---
+
 ## 一、主推切割文件：`2 片 450×300×5 mm 椴木层板`（直接上机）
 
 > 所在目录：[`cad/5mm-basswood-450x300-ACAD2000/`](cad/5mm-basswood-450x300-ACAD2000/)  

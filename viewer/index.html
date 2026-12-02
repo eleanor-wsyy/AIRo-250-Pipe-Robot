@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIRo-250-LC｜5mm 椴木毛毛虫管道机器人 1:1 3D 装配模型</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.146.0/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/exporters/GLTFExporter.js"></script>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --panel: rgba(255, 255, 255, 0.92);
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-bg: #dbeafe;
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e4ebf5 72%, #d4dfee 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+    }
+    #canvas-wrap { position: fixed; inset: 0; }
+    .topbar {
+      position: fixed; top: 14px; left: 16px; right: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      pointer-events: none; z-index: 10; flex-wrap: wrap;
+    }
+    .brand {
+      pointer-events: auto;
+      background: var(--panel); backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 213, 225, 0.85); border-radius: 14px;
+      padding: 10px 16px; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .stats {
+      pointer-events: auto; display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--panel); backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 213, 225, 0.85); border-radius: 10px;
+      padding: 6px 11px; font-size: 12px; font-family: ui-monospace, Menlo, monospace;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    .pill strong { color: var(--accent); }
+    .pill.hot strong { color: var(--orange); }
+
+    .controls {
+      position: fixed; left: 16px; right: 16px; bottom: 14px;
+      background: var(--panel); backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 213, 225, 0.9); border-radius: 16px;
+      padding: 12px 16px; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      display: flex; flex-direction: column; gap: 10px; z-index: 10;
+      max-width: 1120px; margin: 0 auto;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    button {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: #1e40af; color: #fff; }
+    .slider-box { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 210px; }
+    .slider-box label { font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--muted); }
+    .slider-box input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .val {
+      min-width: 48px; text-align: center; font-family: ui-monospace, monospace;
+      font-size: 12px; font-weight: 700; color: var(--accent);
+      background: #f1f5f9; padding: 2px 7px; border-radius: 999px;
+    }
+    body.capture-mode .topbar, body.capture-mode .controls { display: none !important; }
+    .caption-tag {
+      display: none; position: fixed; left: 24px; bottom: 22px; z-index: 20;
+      background: rgba(15, 23, 42, 0.86); color: #fff; padding: 10px 16px;
+      border-radius: 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.01em;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.22);
+    }
+    body.capture-mode .caption-tag.show { display: block; }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <h1>AIRo-250-LC｜5 mm 椴木毛毛虫管道机器人（1:1 真实 3D 装配）</h1>
+      <p>完全按 450×300×5 mm 激光切割 CAD 实体拉伸 · J1/J3 被动扭簧 + J2 舵机/4 硅胶套 SEA · 零 3D 打印</p>
+    </div>
+    <div class="stats">
+      <div class="pill">管内径: <strong id="st-pipe">Ø250 mm</strong></div>
+      <div class="pill">撑壁角 α: <strong id="st-ang">43.0°</strong></div>
+      <div class="pill">总长: <strong id="st-len">683.9 mm</strong></div>
+      <div class="pill hot">板厚: <strong>5.0 mm 椴木</strong></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <div class="btn-group" id="view-btns">
+        <button data-view="hero" class="active">3/4 棚拍主视</button>
+        <button data-view="side">正侧视（Ø250 管内）</button>
+        <button data-view="sea">J2 硅胶 SEA 特写</button>
+        <button data-view="end">端视（Z向净空）</button>
+        <button data-view="top">俯视（宽窄嵌套）</button>
+      </div>
+      <div class="btn-group">
+        <button id="btn-pipe" class="active">管道：半剖透明</button>
+        <button id="btn-anim">动态爬行 / 折展</button>
+        <button id="btn-glb" class="primary">导出 .GLB 模型</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="slider-box">
+        <label for="sl-explode">Z 向爆炸拆解</label>
+        <input id="sl-explode" type="range" min="0" max="100" step="1" value="0" />
+        <span class="val" id="val-explode">0%</span>
+      </div>
+      <div class="slider-box">
+        <label for="sl-pipe">管径折展自适应</label>
+        <input id="sl-pipe" type="range" min="215" max="275" step="1" value="250" />
+        <span class="val" id="val-pipe">250mm</span>
+      </div>
+      <div class="slider-box">
+        <label for="sl-sea">J2 主动 SEA 扭转</label>
+        <input id="sl-sea" type="range" min="-25" max="25" step="1" value="0" />
+        <span class="val" id="val-sea">0°</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="caption-tag" id="capture-caption"></div>
+
+  <script>
+  (() => {
+    // =========================================================================
+    // 1. PROCEDURAL BASSWOOD PLYWOOD TEXTURE + LASER-CHARRED EDGE MATERIALS
+    // =========================================================================
+    function makeBasswoodTexture(tintHex, seedOffset) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = tintHex;
+      ctx.fillRect(0, 0, 512, 512);
+      // Subtle horizontal plywood wood grain streaks
+      for (let y = 0; y < 512; y += 2) {
+        const v = Math.sin((y + seedOffset) * 0.09) * 8 + Math.sin((y + seedOffset) * 0.37) * 4;
+        ctx.fillStyle = v > 0 ? `rgba(146, 98, 48, ${0.035 + v * 0.004})` : `rgba(255, 244, 224, ${0.045 - v * 0.003})`;
+        ctx.fillRect(0, y, 512, 2);
+      }
+      // Fine grain fibers
+      for (let i = 0; i < 420; i++) {
+        const x = (i * 73 + seedOffset * 17) % 512;
+        const y = (i * 41 + seedOffset * 29) % 512;
+        const w = 40 + (i * 19) % 130;
+        ctx.fillStyle = (i % 2 === 0) ? 'rgba(130, 82, 34, 0.08)' : 'rgba(255, 248, 235, 0.08)';
+        ctx.fillRect(x, y, w, 1.3);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(0.012, 0.012);
+      return tex;
+    }
+
+    const woodLightTex = makeBasswoodTexture('#e7cfa5', 11);
+    const woodWarmTex  = makeBasswoodTexture('#dcbf8f', 47);
+
+    const MAT = {
+      woodFaceA: new THREE.MeshStandardMaterial({ map: woodLightTex, roughness: 0.68, metalness: 0.02 }),
+      woodFaceB: new THREE.MeshStandardMaterial({ map: woodWarmTex,  roughness: 0.66, metalness: 0.02 }),
+      laserEdge: new THREE.MeshStandardMaterial({ color: 0x5d391c, roughness: 0.85, metalness: 0.02 }),
+      tireGrip:  new THREE.MeshStandardMaterial({ color: 0x115e59, roughness: 0.86, metalness: 0.04 }),
+      steel:     new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.25, metalness: 0.85 }),
+      darkSteel: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.72 }),
+      brass:     new THREE.MeshStandardMaterial({ color: 0xd9a426, roughness: 0.28, metalness: 0.82 }),
+      spring:    new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.32, metalness: 0.78 }),
+      silicone:  new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.42, metalness: 0.02, emissive: 0x7c2d12, emissiveIntensity: 0.14 }),
+      hornRed:   new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.28, metalness: 0.72 }),
+      servoBody: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.35 }),
+      servoBand: new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.35, metalness: 0.4 }),
+      pcbBlue:   new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.4,  metalness: 0.15 }),
+      magnet:    new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.2,  metalness: 0.92 }),
+      pipeGlass: new THREE.MeshPhysicalMaterial({
+        color: 0xcbe5ff, roughness: 0.12, metalness: 0.04,
+        transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false
+      }),
+      pipeRim:   new THREE.MeshStandardMaterial({ color: 0x60a5fa, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.55 })
+    };
+
+    // =========================================================================
+    // 2. EXACT 1:1 MILLIMETER CAD DIMENSIONS (MATCHES 5MM ACAD 2000 SCRIPT)
+    // =========================================================================
+    const T = 5.0;
+    const L_LINK = 220.0;
+    const BOSS_R = 22.0;
+    const WAIST_H = 34.0;
+    const AXLE_R = 4.1;
+    const M3_R = 1.6;
+    const B608_R = 11.0;
+    const NARROW_GAP = 25.0; // inner gap -> plates at z = ±12.5..±17.5
+    const WIDE_GAP   = 36.0; // inner gap -> plates at z = ±18.0..±23.0
+
+    // Helpers for exact 2D -> 5mm 3D ExtrudeGeometry
+    function addCircleHole(shape, x, y, r, segs = 20) {
+      const h = new THREE.Path();
+      h.absarc(x, y, r, 0, Math.PI * 2, true);
+      shape.holes.push(h);
+    }
+    function addRectHole(shape, x, y, w, h) {
+      const p = new THREE.Path();
+      p.moveTo(x, y); p.lineTo(x + w, y); p.lineTo(x + w, y + h); p.lineTo(x, y + h); p.closePath();
+      shape.holes.push(p);
+    }
+    function addPolyHole(shape, pts) {
+      const p = new THREE.Path();
+      p.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) p.lineTo(pts[i][0], pts[i][1]);
+      p.closePath();
+      shape.holes.push(p);
+    }
+    function addArcSlotHole(shape, cx, cy, rMid, width, a1Deg, a2Deg, segs = 14) {
+      const rOut = rMid + width / 2, rIn = rMid - width / 2;
+      const pts = [];
+      for (let i = 0; i <= segs; i++) {
+        const a = THREE.MathUtils.degToRad(a1Deg + (a2Deg - a1Deg) * i / segs);
+        pts.push([cx + rOut * Math.cos(a), cy + rOut * Math.sin(a)]);
+      }
+      const a2 = THREE.MathUtils.degToRad(a2Deg);
+      const c2x = cx + rMid * Math.cos(a2), c2y = cy + rMid * Math.sin(a2);
+      for (let i = 1; i < 6; i++) {
+        const ang = a2 + Math.PI * i / 6;
+        pts.push([c2x + (width / 2) * Math.cos(ang), c2y + (width / 2) * Math.sin(ang)]);
+      }
+      for (let i = 0; i <= segs; i++) {
+        const a = THREE.MathUtils.degToRad(a2Deg - (a2Deg - a1Deg) * i / segs);
+        pts.push([cx + rIn * Math.cos(a), cy + rIn * Math.sin(a)]);
+      }
+      const a1 = THREE.MathUtils.degToRad(a1Deg);
+      const c1x = cx + rMid * Math.cos(a1), c1y = cy + rMid * Math.sin(a1);
+      for (let i = 1; i < 6; i++) {
+        const ang = a1 + Math.PI + Math.PI * i / 6;
+        pts.push([c1x + (width / 2) * Math.cos(ang), c1y + (width / 2) * Math.sin(ang)]);
+      }
+      addPolyHole(shape, pts);
+    }
+
+    function extrudeWood(shape, thickness = T, isWide = false) {
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: thickness, bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.22, bevelSegments: 1, curveSegments: 20
+      });
+      geo.translate(0, 0, -thickness / 2);
+      return new THREE.Mesh(geo, [isWide ? MAT.woodFaceB : MAT.woodFaceA, MAT.laserEdge]);
+    }
+
+    // Build exact 5mm Truss Link plate (type: 'A', 'B', 'C', 'D')
+    function buildLinkPlateMesh(linkType) {
+      const L = L_LINK, R = BOSS_R, H = WAIST_H / 2;
+      const angMeet = Math.asin(H / R);
+      const s = new THREE.Shape();
+      // Right boss: -(PI - angMeet) -> +(PI - angMeet)
+      const arS = -(Math.PI - angMeet), arE = Math.PI - angMeet;
+      for (let i = 0; i <= 24; i++) {
+        const a = arS + (arE - arS) * i / 24;
+        const x = L + R * Math.cos(a), y = R * Math.sin(a);
+        if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+      }
+      // Left boss: +angMeet -> 2*PI - angMeet
+      for (let i = 0; i <= 24; i++) {
+        const a = angMeet + (Math.PI * 2 - 2 * angMeet) * i / 24;
+        s.lineTo(R * Math.cos(a), R * Math.sin(a));
+      }
+      s.closePath();
+
+      addCircleHole(s, 0, 0, AXLE_R);
+      addCircleHole(s, L, 0, AXLE_R);
+
+      // 5x10 mortise slots & M3 standoff holes at 52, L-52
+      [52, L - 52].forEach(sx => {
+        addCircleHole(s, sx, 11, M3_R, 12);
+        addCircleHole(s, sx, -11, M3_R, 12);
+        addRectHole(s, sx - T / 2, -5, T, 10);
+      });
+
+      // 5 triangular truss windows
+      const rt = H - 5.5, rb = -(H - 5.5);
+      [
+        [[63, rb], [86, rb], [74.5, rt]],
+        [[80.5, rt], [103.5, rt], [92, rb]],
+        [[98, rb], [121, rb], [109.5, rt]],
+        [[115.5, rt], [138.5, rt], [127, rb]],
+        [[133, rb], [157, rb], [145, rt]],
+      ].forEach(tri => addPolyHole(s, tri));
+
+      // Joint-specific holes & limit/SEA arc slots
+      if (linkType === 'B' || linkType === 'D') {
+        addArcSlotHole(s, 0, 0, 15, 3.3, 155, 205);
+      }
+      if (linkType === 'C') {
+        addCircleHole(s, 0, 15, M3_R, 12);
+        addCircleHole(s, 0, -15, M3_R, 12);
+      }
+      if (linkType === 'A' || linkType === 'C') {
+        addCircleHole(s, L, 15, M3_R, 12);
+      }
+      if (linkType === 'B') {
+        addArcSlotHole(s, L, 0, 15, 3.4, -32, 32);
+        addArcSlotHole(s, L, 0, 15, 3.4, 148, 212);
+        [[-26, 12.5], [-26, -12.5], [-40, 12.5], [-40, -12.5]].forEach(([dx, dy]) => addCircleHole(s, L + dx, dy, M3_R, 12));
+      }
+
+      const m = extrudeWood(s, T, linkType === 'B' || linkType === 'D');
+      m.castShadow = true; m.receiveShadow = true;
+      return m;
+    }
+
+    // Build exact 5mm Mortise-and-Tenon Cross-Rib (RibN or RibW)
+    function buildCrossRibMesh(gapW, isWide) {
+      const h = 20, th = 10, ty0 = -th / 2, ty1 = th / 2;
+      const hw = gapW / 2;
+      const s = new THREE.Shape();
+      s.moveTo(-hw, -h/2); s.lineTo(hw, -h/2);
+      s.lineTo(hw, ty0);   s.lineTo(hw + T, ty0);
+      s.lineTo(hw + T, ty1); s.lineTo(hw, ty1);
+      s.lineTo(hw, h/2);   s.lineTo(-hw, h/2);
+      s.lineTo(-hw, ty1);  s.lineTo(-hw - T, ty1);
+      s.lineTo(-hw - T, ty0); s.lineTo(-hw, ty0);
+      s.closePath();
+      addCircleHole(s, 0, 0, 3.0, 14);
+      const m = extrudeWood(s, T, isWide);
+      // Orient so tenons point along ±Z (rotate Y by 90°)
+      m.rotation.y = Math.PI / 2;
+      m.castShadow = true;
+      return m;
+    }
+
+    // Build exact 5mm Main Wheel Disk (Ø98 mm, 6-spoke, Ø22 bore)
+    function buildMainWheelDiskMesh() {
+      const s = new THREE.Shape();
+      s.absarc(0, 0, 49.0, 0, Math.PI * 2, false);
+      addCircleHole(s, 0, 0, B608_R, 24);
+      for (let k = 0; k < 6; k++) {
+        const a = k * Math.PI / 3;
+        addCircleHole(s, 16 * Math.cos(a), 16 * Math.sin(a), M3_R, 10);
+      }
+      for (let k = 0; k < 6; k++) {
+        const mid = k * 60 + 30;
+        const a1 = mid - 19, a2 = mid + 19;
+        const pts = [];
+        for (let i = 0; i <= 8; i++) {
+          const a = THREE.MathUtils.degToRad(a1 + (a2 - a1) * i / 8);
+          pts.push([41 * Math.cos(a), 41 * Math.sin(a)]);
+        }
+        for (let i = 0; i <= 8; i++) {
+          const a = THREE.MathUtils.degToRad(a2 - (a2 - a1) * i / 8);
+          pts.push([23 * Math.cos(a), 23 * Math.sin(a)]);
+        }
+        addPolyHole(s, pts);
+      }
+      const m = extrudeWood(s, T, false);
+      m.castShadow = true; m.receiveShadow = true;
+      return m;
+    }
+
+    // Build exact 5mm Guide Wheel Disk (Ø60 mm)
+    function buildGuideWheelDiskMesh() {
+      const s = new THREE.Shape();
+      s.absarc(0, 0, 30.0, 0, Math.PI * 2, false);
+      addCircleHole(s, 0, 0, B608_R, 20);
+      for (let k = 0; k < 4; k++) {
+        const a = k * Math.PI / 2;
+        addCircleHole(s, 16 * Math.cos(a), 16 * Math.sin(a), M3_R, 10);
+        const a2 = a + Math.PI / 4;
+        addCircleHole(s, 19.5 * Math.cos(a2), 19.5 * Math.sin(a2), 4.8, 14);
+      }
+      const m = extrudeWood(s, T, true);
+      m.castShadow = true;
+      return m;
+    }
+
+    // Build 5mm Bearing Retainer Ring (MR: OD 38, ID 14, 6x M3)
+    function buildRetainerRingMesh() {
+      const s = new THREE.Shape();
+      s.absarc(0, 0, 19.0, 0, Math.PI * 2, false);
+      addCircleHole(s, 0, 0, 7.0, 20);
+      for (let k = 0; k < 6; k++) {
+        const a = k * Math.PI / 3;
+        addCircleHole(s, 16 * Math.cos(a), 16 * Math.sin(a), M3_R, 10);
+      }
+      return extrudeWood(s, T, true);
+    }
+
+    // Build exact 5mm P06 4-Slot SEA Drive Wheel (exact 8.0 mm U-slots at 0/90/180/270°)
+    function buildP06DriveWheelMesh() {
+      const R_out = 22.0, R_in = 10.8;
+      const s = new THREE.Shape();
+      let first = true;
+      for (let k = 0; k < 4; k++) {
+        const base = k * 90 + 45;
+        const aS = base - 29.5, aE = base + 29.5, aNS = (k + 1) * 90 + 45 - 29.5;
+        for (let i = 0; i <= 8; i++) {
+          const a = THREE.MathUtils.degToRad(aS + (aE - aS) * i / 8);
+          const x = R_out * Math.cos(a), y = R_out * Math.sin(a);
+          if (first) { s.moveTo(x, y); first = false; } else s.lineTo(x, y);
+        }
+        for (let i = 0; i <= 6; i++) {
+          const a = THREE.MathUtils.degToRad(aE + (aNS - aE) * i / 6);
+          s.lineTo(R_in * Math.cos(a), R_in * Math.sin(a));
+        }
+      }
+      s.closePath();
+      addCircleHole(s, 0, 0, AXLE_R, 20);
+      [45, 135, 225, 315].forEach(d => {
+        const a = THREE.MathUtils.degToRad(d);
+        addCircleHole(s, 7 * Math.cos(a), 7 * Math.sin(a), M3_R, 10);
+      });
+      return extrudeWood(s, T, false);
+    }
+
+    // Build exact 5mm P08 Driven Pin-Carrier Disk (Ø44 mm)
+    function buildP08DrivenDiskMesh() {
+      const s = new THREE.Shape();
+      s.absarc(0, 0, 22.0, 0, Math.PI * 2, false);
+      addCircleHole(s, 0, 0, AXLE_R, 20);
+      [0, 90, 180, 270].forEach(d => {
+        const a = THREE.MathUtils.degToRad(d);
+        addCircleHole(s, 15 * Math.cos(a), 15 * Math.sin(a), M3_R, 10);
+      });
+      return extrudeWood(s, T, true);
+    }
+
+    // Build 5mm P09 Servo Mount Plate (origin = J2 center!)
+    function buildP09ServoMountMesh() {
+      const s = new THREE.Shape();
+      const x0 = -50, x1 = 24, y0 = -21, y1 = 21, r = 6;
+      s.moveTo(x0 + r, y0); s.lineTo(x1 - r, y0); s.quadraticCurveTo(x1, y0, x1, y0 + r);
+      s.lineTo(x1, y1 - r); s.quadraticCurveTo(x1, y1, x1 - r, y1);
+      s.lineTo(x0 + r, y1); s.quadraticCurveTo(x0, y1, x0, y1 - r);
+      s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0);
+      addRectHole(s, -10.25 - 20.4, -10.2, 40.8, 20.4);
+      [[-26, 12.5], [-26, -12.5], [-40, 12.5], [-40, -12.5]].forEach(([dx, dy]) => addCircleHole(s, dx, dy, M3_R, 10));
+      return extrudeWood(s, T, false);
+    }
+
+    // Build 5mm P10 AS5600 Encoder Mount Plate (origin = J2 center!)
+    function buildP10AS5600MountMesh() {
+      const s = new THREE.Shape();
+      const x0 = -49, x1 = 17, y0 = -19, y1 = 19, r = 5;
+      s.moveTo(x0 + r, y0); s.lineTo(x1 - r, y0); s.quadraticCurveTo(x1, y0, x1, y0 + r);
+      s.lineTo(x1, y1 - r); s.quadraticCurveTo(x1, y1, x1 - r, y1);
+      s.lineTo(x0 + r, y1); s.quadraticCurveTo(x0, y1, x0, y1 - r);
+      s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0);
+      addCircleHole(s, 0, 0, 3.0, 12);
+      [[-26, 12.5], [-26, -12.5], [-40, 12.5], [-40, -12.5]].forEach(([dx, dy]) => addCircleHole(s, dx, dy, M3_R, 10));
+      return extrudeWood(s, T, false);
+    }
+
+    // Build 608ZZ Bearing Assembly
+    function build608Bearing() {
+      const g = new THREE.Group();
+      const outer = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 7, 28, 1, true), MAT.steel);
+      outer.rotation.x = Math.PI / 2;
+      const ringF = new THREE.Mesh(new THREE.RingGeometry(4, 11, 28), MAT.steel);
+      ringF.position.z = 3.5;
+      const ringB = ringF.clone(); ringB.rotation.y = Math.PI; ringB.position.z = -3.5;
+      const shieldF = new THREE.Mesh(new THREE.RingGeometry(5.6, 9.2, 24), MAT.darkSteel);
+      shieldF.position.z = 3.55;
+      const shieldB = shieldF.clone(); shieldB.rotation.y = Math.PI; shieldB.position.z = -3.55;
+      g.add(outer, ringF, ringB, shieldF, shieldB);
+      return g;
+    }
+
+    // Build M8x65 Hex Bolt + Locknut
+    function buildM8AxleBolt() {
+      const g = new THREE.Group();
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 65, 18), MAT.steel);
+      rod.rotation.x = Math.PI / 2;
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.2, 5.2, 6), MAT.steel);
+      head.rotation.x = Math.PI / 2; head.position.z = -33.5;
+      const nut = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.2, 6.0, 6), MAT.darkSteel);
+      nut.rotation.x = Math.PI / 2; nut.position.z = 30.5;
+      g.add(rod, head, nut);
+      return g;
+    }
+
+    // Build 65Mn Torsion Spring (passive J1/J3)
+    function buildTorsionSpring() {
+      const g = new THREE.Group();
+      for (let i = 0; i < 4; i++) {
+        const coil = new THREE.Mesh(new THREE.TorusGeometry(6.5, 1.0, 10, 24), MAT.spring);
+        coil.position.z = i * 2.2;
+        g.add(coil);
+      }
+      return g;
+    }
+
+    // =========================================================================
+    // 3. SCENE, STUDIO LIGHTING & CAMERA SETUP
+    // =========================================================================
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 2, 5000);
+    camera.position.set(270, 210, 690);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, -10, 10);
+
+    // Three-point warm industrial studio lighting
+    scene.add(new THREE.HemisphereLight(0xf8fafc, 0xcbd5e1, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.05);
+    keyLight.position.set(340, 520, 460);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -450; keyLight.shadow.camera.right = 450;
+    keyLight.shadow.camera.top = 260;   keyLight.shadow.camera.bottom = -260;
+    keyLight.shadow.camera.near = 100;  keyLight.shadow.camera.far = 1400;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.5);
+    fillLight.position.set(-420, 160, 280);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xfef3c7, 0.45);
+    rimLight.position.set(80, -240, -380);
+    scene.add(rimLight);
+
+    // Subtle studio floor shadow receiver
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(1800, 1200),
+      new THREE.ShadowMaterial({ opacity: 0.14 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -132;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // =========================================================================
+    // 4. ASSEMBLE THE ENTIRE 1:1 ROBOT (WITH EXPLODE-TARGET REGISTRY)
+    // =========================================================================
+    const robotRoot = new THREE.Group();
+    robotRoot.name = 'AIRo_250_LC_5mm_Caterpillar';
+    scene.add(robotRoot);
+
+    const explodeItems = []; // { obj, baseZ, explodeZ }
+    function regExplode(obj, baseZ, explodeOffset) {
+      obj.position.z = baseZ;
+      explodeItems.push({ obj, baseZ, explodeOffset });
+    }
+
+    // Build 4 Link Groups (local origin = left joint, +X = right joint)
+    const linkDefs = [
+      { key: 'A', isWide: false, gap: NARROW_GAP, zSide: 15.0 },
+      { key: 'B', isWide: true,  gap: WIDE_GAP,   zSide: 20.5 },
+      { key: 'C', isWide: false, gap: NARROW_GAP, zSide: 15.0 },
+      { key: 'D', isWide: true,  gap: WIDE_GAP,   zSide: 20.5 },
+    ];
+    const linkGroups = {};
+
+    linkDefs.forEach(def => {
+      const g = new THREE.Group();
+      g.name = `Link_${def.key}`;
+      const pPos = buildLinkPlateMesh(def.key);
+      const pNeg = buildLinkPlateMesh(def.key);
+      const exFactor = def.isWide ? 48 : 22;
+      regExplode(pPos, +def.zSide, +exFactor);
+      regExplode(pNeg, -def.zSide, -exFactor);
+      g.add(pPos, pNeg);
+
+      // 2x 5mm mortise-and-tenon cross-ribs at x=52 & x=168
+      [52, L_LINK - 52].forEach(rx => {
+        const rib = buildCrossRibMesh(def.gap, def.isWide);
+        rib.position.set(rx, 0, 0);
+        g.add(rib);
+      });
+      linkGroups[def.key] = g;
+      robotRoot.add(g);
+    });
+
+    // Build 5 Wheel Assemblies (E0, J1, J2, J3, E4)
+    const wheelGroups = [];
+    const spinningWheels = [];
+    for (let idx = 0; idx < 5; idx++) {
+      const isGuide = (idx === 0 || idx === 4);
+      const wg = new THREE.Group();
+      wg.name = isGuide ? `GuideWheel_${idx}` : `MainWheel_J${idx}`;
+
+      const spinG = new THREE.Group();
+      if (!isGuide) {
+        const w1 = buildMainWheelDiskMesh();
+        const w2 = buildMainWheelDiskMesh();
+        regExplode(w1, +2.5, +8);
+        regExplode(w2, -2.5, -8);
+        spinG.add(w1, w2);
+
+        // 1mm Silicone Grip Wrap (OD 100mm, width 10.4mm)
+        const tire = new THREE.Mesh(new THREE.CylinderGeometry(50.0, 50.0, 10.2, 48, 1, true), MAT.tireGrip);
+        tire.rotation.x = Math.PI / 2;
+        const tRimF = new THREE.Mesh(new THREE.RingGeometry(48.8, 50.0, 48), MAT.tireGrip);
+        tRimF.position.z = 5.1;
+        const tRimB = tRimF.clone(); tRimB.rotation.y = Math.PI; tRimB.position.z = -5.1;
+        spinG.add(tire, tRimF, tRimB);
+
+        // 2x 5mm Bearing Retainer Rings (MR)
+        const mrP = buildRetainerRingMesh();
+        const mrN = buildRetainerRingMesh();
+        regExplode(mrP, +7.5, +16);
+        regExplode(mrN, -7.5, -16);
+        spinG.add(mrP, mrN);
+
+        // 6x M3x25 clamping screws
+        for (let k = 0; k < 6; k++) {
+          const a = k * Math.PI / 3;
+          const sc = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 22, 8), MAT.darkSteel);
+          sc.rotation.x = Math.PI / 2;
+          sc.position.set(16 * Math.cos(a), 16 * Math.sin(a), 0);
+          spinG.add(sc);
+        }
+      } else {
+        const g1 = buildGuideWheelDiskMesh();
+        const g2 = buildGuideWheelDiskMesh();
+        regExplode(g1, +2.5, +8);
+        regExplode(g2, -2.5, -8);
+        spinG.add(g1, g2);
+      }
+
+      // 608ZZ bearing & M8x65 axle bolt
+      const brg = build608Bearing();
+      const bolt = buildM8AxleBolt();
+      wg.add(spinG, brg, bolt);
+
+      // J1 & J3 Passive Torsion Springs
+      if (idx === 1 || idx === 3) {
+        const sp = buildTorsionSpring();
+        regExplode(sp, -24.5, -62);
+        wg.add(sp);
+      }
+
+      wheelGroups.push(wg);
+      spinningWheels.push({ spinG, dir: (idx === 2 ? -1 : 1), radius: isGuide ? 30 : 50 });
+      robotRoot.add(wg);
+    }
+
+    // =========================================================================
+    // 5. J2 ACTIVE SEA MODULE (CAPTIVE 4-SILICONE-SLEEVE COUPLING + SERVO + AS5600)
+    //    Mounted coaxially on Link B's right end (x = L_LINK = 220 in Link B frame)
+    // =========================================================================
+    const j2SeaRoot = new THREE.Group();
+    j2SeaRoot.name = 'J2_Active_SEA_Module';
+    j2SeaRoot.position.set(L_LINK, 0, 0);
+    linkGroups['B'].add(j2SeaRoot);
+
+    // 1) P08 Driven Disk + 4x M3 steel pins + 4x Captive Orange Silicone Tubes (OD 8 x ID 3 x L 8mm)
+    const seaDrivenGroup = new THREE.Group();
+    seaDrivenGroup.name = 'P08_Driven_With_4_Silicone_Sleeves';
+    const p08 = buildP08DrivenDiskMesh();
+    regExplode(p08, 26.5, 72);
+    seaDrivenGroup.add(p08);
+
+    const siliconeSleeves = [];
+    [0, 90, 180, 270].forEach(deg => {
+      const a = THREE.MathUtils.degToRad(deg);
+      const px = 15 * Math.cos(a), py = 15 * Math.sin(a);
+      // M3 drive pin screw sticking from Link C (+15) -> Link B -> P08 -> +Z (+39)
+      const isLongPin = (deg === 0 || deg === 180);
+      const len = isLongPin ? 26 : 16;
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, len, 10), MAT.steel);
+      pin.rotation.x = Math.PI / 2;
+      pin.position.set(px, py, isLongPin ? 26.5 : 31.5);
+      regExplode(pin, pin.position.z, 76);
+      seaDrivenGroup.add(pin);
+
+      // Vibrant Orange Captive Silicone Tube Sleeve (OD 8mm, ID 3mm, L 8mm)
+      const tubeGeo = new THREE.CylinderGeometry(4.0, 4.0, 8.0, 20);
+      const sleeve = new THREE.Mesh(tubeGeo, MAT.silicone);
+      sleeve.rotation.x = Math.PI / 2;
+      sleeve.position.set(px, py, 34.0);
+      regExplode(sleeve, 34.0, 95);
+      seaDrivenGroup.add(sleeve);
+      siliconeSleeves.push(sleeve);
+    });
+    j2SeaRoot.add(seaDrivenGroup);
+
+    // 2) P06 4-Slot Driving Wood Wheel + 25T Aluminum Servo Horn (rotates with servo!)
+    const seaInputGroup = new THREE.Group();
+    seaInputGroup.name = 'P06_Driving_4Slot_And_25T_Horn';
+    const p06 = buildP06DriveWheelMesh();
+    regExplode(p06, 34.0, 120);
+    seaInputGroup.add(p06);
+
+    const horn = new THREE.Mesh(new THREE.CylinderGeometry(10.0, 10.0, 4.0, 24), MAT.hornRed);
+    horn.rotation.x = Math.PI / 2;
+    regExplode(horn, 38.5, 142);
+    seaInputGroup.add(horn);
+    j2SeaRoot.add(seaInputGroup);
+
+    // 3) 4x Brass M3x18 Standoffs + P09 Servo Mount + DS3235 Standard Servo (fixed to Link B!)
+    [[-26, 12.5], [-26, -12.5], [-40, 12.5], [-40, -12.5]].forEach(([dx, dy]) => {
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 18.0, 6), MAT.brass);
+      st.rotation.x = Math.PI / 2;
+      st.position.set(dx, dy, 32.0);
+      regExplode(st, 32.0, 115);
+      j2SeaRoot.add(st);
+    });
+
+    const p09 = buildP09ServoMountMesh();
+    regExplode(p09, 43.5, 165);
+    j2SeaRoot.add(p09);
+
+    // DS3235 Standard Servo Body (40.8 x 20.4 x 38 mm)
+    const servoG = new THREE.Group();
+    const sBody = new THREE.Mesh(new THREE.BoxGeometry(40.8, 20.4, 34.0), MAT.servoBody);
+    sBody.position.set(-10.25, 0, 14.0);
+    const sBand = new THREE.Mesh(new THREE.BoxGeometry(41.4, 21.0, 9.0), MAT.servoBand);
+    sBand.position.set(-10.25, 0, 14.0);
+    const sFlange = new THREE.Mesh(new THREE.BoxGeometry(54.5, 20.4, 2.8), MAT.servoBody);
+    sFlange.position.set(-10.25, 0, 1.5);
+    const sShaft = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.0, 9.0, 16), MAT.steel);
+    sShaft.rotation.x = Math.PI / 2;
+    sShaft.position.set(0, 0, -4.5);
+    servoG.add(sBody, sBand, sFlange, sShaft);
+    regExplode(servoG, 45.0, 195);
+    j2SeaRoot.add(servoG);
+
+    // 4) Opposite -Z Side: P10 AS5600 Mount + Blue AS5600 Magnetic Encoder PCB
+    const p10 = buildP10AS5600MountMesh();
+    regExplode(p10, -29.5, -78);
+    j2SeaRoot.add(p10);
+
+    const pcb = new THREE.Mesh(new THREE.BoxGeometry(23, 23, 1.8), MAT.pcbBlue);
+    regExplode(pcb, -33.2, -96);
+    j2SeaRoot.add(pcb);
+
+    const mag = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.0, 2.5, 16), MAT.magnet);
+    mag.rotation.x = Math.PI / 2;
+    regExplode(mag, -25.0, -64);
+    j2SeaRoot.add(mag);
+
+    // =========================================================================
+    // 6. TRANSPARENT Ø250 MM ACRYLIC TEST PIPE (FULL / HALF-CUTAWAY / HIDDEN)
+    // =========================================================================
+    const pipeGroup = new THREE.Group();
+    pipeGroup.name = 'Pipe_ID250mm';
+    scene.add(pipeGroup);
+
+    let pipeMode = 'half'; // 'half' | 'full' | 'off'
+    let pipeId = 250;
+
+    function rebuildPipe() {
+      while (pipeGroup.children.length) pipeGroup.remove(pipeGroup.children[0]);
+      if (pipeMode === 'off') return;
+      const rIn = pipeId / 2;
+      const len = 820;
+      const thetaLen = (pipeMode === 'half') ? Math.PI * 1.18 : Math.PI * 2;
+      const thetaStart = (pipeMode === 'half') ? Math.PI * 0.41 : 0;
+
+      const cyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(rIn, rIn, len, 64, 1, true, thetaStart, thetaLen),
+        MAT.pipeGlass
+      );
+      cyl.rotation.z = Math.PI / 2;
+      pipeGroup.add(cyl);
+
+      // End highlight rings so the Ø250 pipe boundary reads unmistakably in every view
+      [-len / 2, len / 2].forEach(xEnd => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(rIn, 1.3, 10, 64, thetaLen), MAT.pipeRim);
+        ring.rotation.y = Math.PI / 2;
+        ring.rotation.x = (pipeMode === 'half') ? -Math.PI * 0.09 : 0;
+        ring.position.x = xEnd;
+        pipeGroup.add(ring);
+      });
+    }
+
+    // =========================================================================
+    // 7. LIVE KINEMATIC SOLVER (M-SHAPE ADAPTATION + SEA ELASTIC DEFLECTION)
+    // =========================================================================
+    let seaTwistDeg = 0;
+    let explodePct = 0;
+    let isAnimating = false;
+    let animPhase = 0;
+
+    function updateKinematics() {
+      const rPipe = pipeId / 2;
+      const rWheel = 50.0;
+      const yJ1 = rPipe - rWheel;
+      const yJ2 = -rPipe + rWheel;
+      const yJ3 = yJ1;
+      const yE0 = Math.max(-rPipe + 40.0, yJ2 - 10.0);
+      const yE4 = yE0;
+
+      const dyIn = yJ1 - yJ2;
+      const dxIn = Math.sqrt(Math.max(100, L_LINK * L_LINK - dyIn * dyIn));
+      const dyOut = yJ1 - yE0;
+      const dxOut = Math.sqrt(Math.max(100, L_LINK * L_LINK - dyOut * dyOut));
+
+      const nodes = [
+        { x: -dxIn - dxOut, y: yE0 },
+        { x: -dxIn,         y: yJ1 },
+        { x: 0,             y: yJ2 },
+        { x: dxIn,          y: yJ3 },
+        { x: dxIn + dxOut,  y: yE4 },
+      ];
+
+      const keys = ['A', 'B', 'C', 'D'];
+      for (let i = 0; i < 4; i++) {
+        const n0 = nodes[i], n1 = nodes[i + 1];
+        const ang = Math.atan2(n1.y - n0.y, n1.x - n0.x);
+        const lg = linkGroups[keys[i]];
+        lg.position.set(n0.x, n0.y, 0);
+        lg.rotation.z = ang;
+      }
+
+      for (let i = 0; i < 5; i++) {
+        wheelGroups[i].position.set(nodes[i].x, nodes[i].y, 0);
+      }
+
+      // Apply J2 SEA elastic twist: P06 input twists by seaTwistDeg while P08 trails slightly (visualizing silicone compression!)
+      seaInputGroup.rotation.z = THREE.MathUtils.degToRad(seaTwistDeg);
+      seaDrivenGroup.rotation.z = THREE.MathUtils.degToRad(seaTwistDeg * 0.55);
+
+      // Update HUD telemetry
+      const alphaDeg = THREE.MathUtils.radToDeg(Math.asin(Math.min(0.99, dyIn / L_LINK)));
+      const totalLen = (nodes[4].x - nodes[0].x) + 60.0;
+      document.getElementById('st-pipe').textContent = `Ø${Math.round(pipeId)} mm`;
+      document.getElementById('st-ang').textContent = `${alphaDeg.toFixed(1)}°`;
+      document.getElementById('st-len').textContent = `${totalLen.toFixed(1)} mm`;
+    }
+
+    function updateExplode() {
+      const f = explodePct / 100;
+      explodeItems.forEach(it => {
+        it.obj.position.z = it.baseZ + it.explodeOffset * f;
+      });
+    }
+
+    // Camera Presets
+    const VIEWS = {
+      hero: { pos: [260, 215, 650],  target: [0, -10, 12] },
+      side: { pos: [0, -5, 860],     target: [0, -5, 0] },
+      sea:  { pos: [72, -18, 225],   target: [5, -62, 34] },
+      end:  { pos: [660, 10, 15],    target: [0, -5, 15] },
+      top:  { pos: [0, 790, 95],     target: [0, 0, 12] },
+    };
+    function setView(name) {
+      const v = VIEWS[name] || VIEWS.hero;
+      camera.position.set(...v.pos);
+      controls.target.set(...v.target);
+      controls.update();
+      document.querySelectorAll('#view-btns button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+    }
+
+    // UI Bindings
+    document.querySelectorAll('#view-btns button').forEach(btn => {
+      btn.addEventListener('click', () => setView(btn.dataset.view));
+    });
+    document.getElementById('btn-pipe').addEventListener('click', (e) => {
+      pipeMode = pipeMode === 'half' ? 'full' : (pipeMode === 'full' ? 'off' : 'half');
+      e.target.textContent = pipeMode === 'half' ? '管道：半剖透明' : (pipeMode === 'full' ? '管道：整管透明' : '管道：隐藏');
+      e.target.classList.toggle('active', pipeMode !== 'off');
+      rebuildPipe();
+    });
+    document.getElementById('btn-anim').addEventListener('click', (e) => {
+      isAnimating = !isAnimating;
+      e.target.classList.toggle('active', isAnimating);
+      e.target.textContent = isAnimating ? '暂停动态演示' : '动态爬行 / 折展';
+    });
+    document.getElementById('sl-explode').addEventListener('input', (e) => {
+      explodePct = Number(e.target.value);
+      document.getElementById('val-explode').textContent = `${explodePct}%`;
+      updateExplode();
+    });
+    document.getElementById('sl-pipe').addEventListener('input', (e) => {
+      pipeId = Number(e.target.value);
+      document.getElementById('val-pipe').textContent = `${pipeId}mm`;
+      rebuildPipe();
+      updateKinematics();
+    });
+    document.getElementById('sl-sea').addEventListener('input', (e) => {
+      seaTwistDeg = Number(e.target.value);
+      document.getElementById('val-sea').textContent = `${seaTwistDeg}°`;
+      updateKinematics();
+    });
+
+    // Export .GLB 3D model button
+    function exportGLB(callback) {
+      const exporter = new THREE.GLTFExporter();
+      exporter.parse(robotRoot, (bin) => {
+        if (callback) { callback(bin); return; }
+        const blob = new Blob([bin], { type: 'model/gltf-binary' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'AIRo250_5mm_Caterpillar_Assembly.glb';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, (err) => console.error(err), { binary: true });
+    }
+    document.getElementById('btn-glb').addEventListener('click', () => exportGLB());
+
+    // Expose deterministic state hook for studio screenshot capture & GLB extraction
+    window.__setDemoState = (opts = {}) => {
+      if (opts.captureMode !== undefined) document.body.classList.toggle('capture-mode', !!opts.captureMode);
+      const cap = document.getElementById('capture-caption');
+      if (opts.caption) { cap.textContent = opts.caption; cap.classList.add('show'); }
+      else { cap.classList.remove('show'); }
+      if (opts.pipeMode !== undefined) { pipeMode = opts.pipeMode; rebuildPipe(); }
+      if (opts.pipeId !== undefined) { pipeId = opts.pipeId; rebuildPipe(); }
+      if (opts.explode !== undefined) { explodePct = opts.explode; updateExplode(); }
+      if (opts.seaTwist !== undefined) { seaTwistDeg = opts.seaTwist; }
+      updateKinematics();
+      if (opts.view) setView(opts.view);
+      if (opts.camPos) { camera.position.set(...opts.camPos); controls.target.set(...(opts.camTarget || [0,0,0])); controls.update(); }
+      renderer.render(scene, camera);
+      return true;
+    };
+    window.__exportGLBBase64 = () => new Promise((resolve) => {
+      exportGLB((arrBuf) => {
+        const bytes = new Uint8Array(arrBuf);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        resolve(btoa(bin));
+      });
+    });
+
+    // Init & Animation Loop
+    rebuildPipe();
+    updateKinematics();
+    updateExplode();
+    setView('hero');
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (isAnimating) {
+        animPhase += 0.024;
+        // Smooth caterpillar pipe-diameter breathing + opposite wheel rotation + SEA torque wave
+        pipeId = 250 + Math.sin(animPhase * 0.85) * 18;
+        seaTwistDeg = Math.sin(animPhase * 1.4) * 16;
+        document.getElementById('sl-pipe').value = Math.round(pipeId);
+        document.getElementById('val-pipe').textContent = `${Math.round(pipeId)}mm`;
+        document.getElementById('sl-sea').value = Math.round(seaTwistDeg);
+        document.getElementById('val-sea').textContent = `${Math.round(seaTwistDeg)}°`;
+        rebuildPipe();
+        updateKinematics();
+        spinningWheels.forEach(w => { w.spinG.rotation.z -= w.dir * 0.045 * (50 / w.radius); });
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  })();
+  </script>
+</body>
+</html>
