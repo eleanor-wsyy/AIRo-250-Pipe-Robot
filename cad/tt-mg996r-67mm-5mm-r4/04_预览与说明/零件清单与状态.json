@@ -1,0 +1,613 @@
+[
+  {
+    "part": "Q01_FIRST",
+    "status": "FIRST_CUT_SCRAP_ONLY",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      150.0,
+      100.0
+    ],
+    "file": "03_逐件图\\Q01_FIRST.dxf"
+  },
+  {
+    "part": "LA1",
+    "status": "REVIEW_200mm_original_joint_features_motor_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -22.0,
+      -21.99887125533133,
+      222.0,
+      21.99887125533133
+    ],
+    "file": "03_逐件图\\LA1.dxf"
+  },
+  {
+    "part": "LA2",
+    "status": "REVIEW_200mm_original_joint_features_motor_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -22.0,
+      -21.99887125533133,
+      222.0,
+      21.99887125533133
+    ],
+    "file": "03_逐件图\\LA2.dxf"
+  },
+  {
+    "part": "LB1",
+    "status": "REVIEW_200mm_original_joint_features_motor_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -22.0,
+      -21.99887125533133,
+      222.0,
+      21.99887125533133
+    ],
+    "file": "03_逐件图\\LB1.dxf"
+  },
+  {
+    "part": "LB2",
+    "status": "REVIEW_200mm_original_joint_features_motor_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -22.0,
+      -21.99887125533133,
+      222.0,
+      21.99887125533133
+    ],
+    "file": "03_逐件图\\LB2.dxf"
+  },
+  {
+    "part": "W01",
+    "status": "TRIAL_wood_core_63_OD_not_67_bare",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -31.5,
+      -31.5,
+      31.5,
+      31.5
+    ],
+    "file": "03_逐件图\\W01.dxf"
+  },
+  {
+    "part": "W02",
+    "status": "TRIAL_wood_core_63_OD_not_67_bare",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -31.5,
+      -31.5,
+      31.5,
+      31.5
+    ],
+    "file": "03_逐件图\\W02.dxf"
+  },
+  {
+    "part": "W03",
+    "status": "TRIAL_wood_core_63_OD_not_67_bare",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -31.5,
+      -31.5,
+      31.5,
+      31.5
+    ],
+    "file": "03_逐件图\\W03.dxf"
+  },
+  {
+    "part": "W04",
+    "status": "TRIAL_wood_core_63_OD_not_67_bare",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -31.5,
+      -31.5,
+      31.5,
+      31.5
+    ],
+    "file": "03_逐件图\\W04.dxf"
+  },
+  {
+    "part": "W05",
+    "status": "TRIAL_wood_core_63_OD_not_67_bare",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -31.5,
+      -31.5,
+      31.5,
+      31.5
+    ],
+    "file": "03_逐件图\\W05.dxf"
+  },
+  {
+    "part": "W06",
+    "status": "TRIAL_wood_core_63_OD_not_67_bare",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -31.5,
+      -31.5,
+      31.5,
+      31.5
+    ],
+    "file": "03_逐件图\\W06.dxf"
+  },
+  {
+    "part": "T01_1",
+    "status": "TRIAL_TT_clamp_base_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -45.0,
+      -25.0,
+      45.0,
+      25.0
+    ],
+    "file": "03_逐件图\\T01_1.dxf"
+  },
+  {
+    "part": "T01_2",
+    "status": "TRIAL_TT_clamp_base_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -45.0,
+      -25.0,
+      45.0,
+      25.0
+    ],
+    "file": "03_逐件图\\T01_2.dxf"
+  },
+  {
+    "part": "T01_3",
+    "status": "TRIAL_TT_clamp_base_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -45.0,
+      -25.0,
+      45.0,
+      25.0
+    ],
+    "file": "03_逐件图\\T01_3.dxf"
+  },
+  {
+    "part": "T02_1",
+    "status": "TRIAL_clamp_strip",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      44.0,
+      10.0
+    ],
+    "file": "03_逐件图\\T02_1.dxf"
+  },
+  {
+    "part": "T02_2",
+    "status": "TRIAL_clamp_strip",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      44.0,
+      10.0
+    ],
+    "file": "03_逐件图\\T02_2.dxf"
+  },
+  {
+    "part": "T02_3",
+    "status": "TRIAL_clamp_strip",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      44.0,
+      10.0
+    ],
+    "file": "03_逐件图\\T02_3.dxf"
+  },
+  {
+    "part": "T02_4",
+    "status": "TRIAL_clamp_strip",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      44.0,
+      10.0
+    ],
+    "file": "03_逐件图\\T02_4.dxf"
+  },
+  {
+    "part": "T02_5",
+    "status": "TRIAL_clamp_strip",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      44.0,
+      10.0
+    ],
+    "file": "03_逐件图\\T02_5.dxf"
+  },
+  {
+    "part": "T02_6",
+    "status": "TRIAL_clamp_strip",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      44.0,
+      10.0
+    ],
+    "file": "03_逐件图\\T02_6.dxf"
+  },
+  {
+    "part": "T04_1",
+    "status": "BLANK_position_after_actual_motor_measurement",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      64.0,
+      8.0
+    ],
+    "file": "03_逐件图\\T04_1.dxf"
+  },
+  {
+    "part": "T04_2",
+    "status": "BLANK_position_after_actual_motor_measurement",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      64.0,
+      8.0
+    ],
+    "file": "03_逐件图\\T04_2.dxf"
+  },
+  {
+    "part": "T04_3",
+    "status": "BLANK_position_after_actual_motor_measurement",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      64.0,
+      8.0
+    ],
+    "file": "03_逐件图\\T04_3.dxf"
+  },
+  {
+    "part": "T04_4",
+    "status": "BLANK_position_after_actual_motor_measurement",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      64.0,
+      8.0
+    ],
+    "file": "03_逐件图\\T04_4.dxf"
+  },
+  {
+    "part": "T04_5",
+    "status": "BLANK_position_after_actual_motor_measurement",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      64.0,
+      8.0
+    ],
+    "file": "03_逐件图\\T04_5.dxf"
+  },
+  {
+    "part": "T04_6",
+    "status": "BLANK_position_after_actual_motor_measurement",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      0.0,
+      0.0,
+      64.0,
+      8.0
+    ],
+    "file": "03_逐件图\\T04_6.dxf"
+  },
+  {
+    "part": "SEA_IN",
+    "status": "BLANK_SERVO_HOLES_PENDING",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -21.199869970589706,
+      -21.199869970589706,
+      21.199869970589706,
+      21.199869970589706
+    ],
+    "file": "03_逐件图\\SEA_IN.dxf"
+  },
+  {
+    "part": "SEA_OUT",
+    "status": "REFERENCE_SEA_driven_plate",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -22.0,
+      -22.0,
+      22.0,
+      22.0
+    ],
+    "file": "03_逐件图\\SEA_OUT.dxf"
+  },
+  {
+    "part": "LC1",
+    "status": "REVIEW_200mm_original_joint_features_motor_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -22.0,
+      -21.99887125533133,
+      222.0,
+      21.99887125533133
+    ],
+    "file": "03_逐件图\\LC1.dxf"
+  },
+  {
+    "part": "LC2",
+    "status": "REVIEW_200mm_original_joint_features_motor_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -22.0,
+      -21.99887125533133,
+      222.0,
+      21.99887125533133
+    ],
+    "file": "03_逐件图\\LC2.dxf"
+  },
+  {
+    "part": "LD1",
+    "status": "REVIEW_200mm_original_joint_features_motor_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -22.0,
+      -21.99887125533133,
+      222.0,
+      21.99887125533133
+    ],
+    "file": "03_逐件图\\LD1.dxf"
+  },
+  {
+    "part": "LD2",
+    "status": "REVIEW_200mm_original_joint_features_motor_bridge_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -22.0,
+      -21.99887125533133,
+      222.0,
+      21.99887125533133
+    ],
+    "file": "03_逐件图\\LD2.dxf"
+  },
+  {
+    "part": "W07",
+    "status": "TRIAL_wood_core_63_OD_not_67_bare",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -31.5,
+      -31.5,
+      31.5,
+      31.5
+    ],
+    "file": "03_逐件图\\W07.dxf"
+  },
+  {
+    "part": "W08",
+    "status": "TRIAL_wood_core_63_OD_not_67_bare",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -31.5,
+      -31.5,
+      31.5,
+      31.5
+    ],
+    "file": "03_逐件图\\W08.dxf"
+  },
+  {
+    "part": "W09",
+    "status": "TRIAL_wood_core_63_OD_not_67_bare",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -31.5,
+      -31.5,
+      31.5,
+      31.5
+    ],
+    "file": "03_逐件图\\W09.dxf"
+  },
+  {
+    "part": "G1",
+    "status": "REFERENCE_original_guide_bearing_fit_coupon_first",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -27.0,
+      -27.0,
+      27.0,
+      27.0
+    ],
+    "file": "03_逐件图\\G1.dxf"
+  },
+  {
+    "part": "G2",
+    "status": "REFERENCE_original_guide_bearing_fit_coupon_first",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -27.0,
+      -27.0,
+      27.0,
+      27.0
+    ],
+    "file": "03_逐件图\\G2.dxf"
+  },
+  {
+    "part": "G3",
+    "status": "REFERENCE_original_guide_bearing_fit_coupon_first",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -27.0,
+      -27.0,
+      27.0,
+      27.0
+    ],
+    "file": "03_逐件图\\G3.dxf"
+  },
+  {
+    "part": "G4",
+    "status": "REFERENCE_original_guide_bearing_fit_coupon_first",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -27.0,
+      -27.0,
+      27.0,
+      27.0
+    ],
+    "file": "03_逐件图\\G4.dxf"
+  },
+  {
+    "part": "GR1",
+    "status": "REFERENCE_original_guide_bearing_fit_coupon_first",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -20.0,
+      -20.0,
+      20.0,
+      20.0
+    ],
+    "file": "03_逐件图\\GR1.dxf"
+  },
+  {
+    "part": "GR2",
+    "status": "REFERENCE_original_guide_bearing_fit_coupon_first",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -20.0,
+      -20.0,
+      20.0,
+      20.0
+    ],
+    "file": "03_逐件图\\GR2.dxf"
+  },
+  {
+    "part": "GR3",
+    "status": "REFERENCE_original_guide_bearing_fit_coupon_first",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -20.0,
+      -20.0,
+      20.0,
+      20.0
+    ],
+    "file": "03_逐件图\\GR3.dxf"
+  },
+  {
+    "part": "GR4",
+    "status": "REFERENCE_original_guide_bearing_fit_coupon_first",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -20.0,
+      -20.0,
+      20.0,
+      20.0
+    ],
+    "file": "03_逐件图\\GR4.dxf"
+  },
+  {
+    "part": "S01_MG996R",
+    "status": "TRIAL_ear_spacing_48.6x9.9_bridge_holes_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -35.5,
+      -20.5,
+      35.5,
+      20.5
+    ],
+    "file": "03_逐件图\\S01_MG996R.dxf"
+  },
+  {
+    "part": "W03_1",
+    "status": "BLANK_hub_center_and_inner_bolts_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -18.0,
+      -18.0,
+      18.0,
+      18.0
+    ],
+    "file": "03_逐件图\\W03_1.dxf"
+  },
+  {
+    "part": "W03_2",
+    "status": "BLANK_hub_center_and_inner_bolts_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -18.0,
+      -18.0,
+      18.0,
+      18.0
+    ],
+    "file": "03_逐件图\\W03_2.dxf"
+  },
+  {
+    "part": "W03_3",
+    "status": "BLANK_hub_center_and_inner_bolts_pending",
+    "quantity": 1,
+    "thickness_mm": 5,
+    "bounds": [
+      -18.0,
+      -18.0,
+      18.0,
+      18.0
+    ],
+    "file": "03_逐件图\\W03_3.dxf"
+  }
+]

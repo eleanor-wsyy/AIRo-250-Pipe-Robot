@@ -1,0 +1,42 @@
+{
+  "sheets": [
+    {
+      "file": "01_先切校准试片\\00_Q01_先切试片_162x112.dxf",
+      "dxf": "AC1015",
+      "units": "mm",
+      "parts": 1,
+      "minimum_part_gap_mm": 999,
+      "audit_errors": 0,
+      "holes_contained": true,
+      "overlapping_holes": false,
+      "closed_cut_polylines": true
+    },
+    {
+      "file": "02_两张整板审图勿批切\\01_紧凑板1_连杆AB木轮与TT夹座_450x300x5.dxf",
+      "dxf": "AC1015",
+      "units": "mm",
+      "parts": 27,
+      "minimum_part_gap_mm": 3.0,
+      "audit_errors": 0,
+      "holes_contained": true,
+      "overlapping_holes": false,
+      "closed_cut_polylines": true
+    },
+    {
+      "file": "02_两张整板审图勿批切\\02_紧凑板2_连杆CD导轮与试配板_450x300x5.dxf",
+      "dxf": "AC1015",
+      "units": "mm",
+      "parts": 19,
+      "minimum_part_gap_mm": 3.0,
+      "audit_errors": 0,
+      "holes_contained": true,
+      "overlapping_holes": false,
+      "closed_cut_polylines": true
+    }
+  ],
+  "same_part_geometry_as_R3": true,
+  "same_part_quantities_as_R3": true,
+  "board_count_before": 3,
+  "board_count_now": 2,
+  "coupon_on_separate_scrap": true
+}
